@@ -1,0 +1,819 @@
+[
+  {
+    "id": "premium-web-city-skyline",
+    "name": "ספיידרמן פרימיום",
+    "category": "גיבורי על",
+    "price": 40,
+    "premium": true,
+    "imagePath": "public/assets/tags/premium-web-city-skyline.webp",
+    "width": 900,
+    "height": 456,
+    "textArea": {
+      "xPercent": 25,
+      "yPercent": 32,
+      "widthPercent": 41,
+      "heightPercent": 34,
+      "textColor": "#FFFFFF",
+      "shadowColor": "rgba(5, 10, 28, 0.65)",
+      "maxChars": 10
+    }
+  },
+  {
+    "id": "castle-crown-premium",
+    "name": "טירה וכתר פרימיום",
+    "category": "נסיכות",
+    "price": 40,
+    "premium": true,
+    "imagePath": "public/assets/tags/castle-crown-premium.webp",
+    "width": 868,
+    "height": 522,
+    "textArea": {
+      "xPercent": 29.2,
+      "yPercent": 43.3,
+      "widthPercent": 52,
+      "heightPercent": 38,
+      "textColor": "#7A52A6",
+      "shadowColor": "rgba(58, 30, 88, 0.28)",
+      "maxChars": 10
+    }
+  },
+  {
+    "id": "unicorn-cloud-premium",
+    "name": "חד קרן בענן פרימיום",
+    "category": "קסם",
+    "price": 40,
+    "premium": true,
+    "imagePath": "public/assets/tags/unicorn-cloud-premium.webp",
+    "width": 664,
+    "height": 668,
+    "textArea": {
+      "xPercent": 18,
+      "yPercent": 73,
+      "widthPercent": 64,
+      "heightPercent": 20,
+      "textColor": "#865AB5",
+      "shadowColor": "rgba(65, 34, 98, 0.26)",
+      "maxChars": 10
+    }
+  },
+  {
+    "id": "rocket-space-premium",
+    "name": "חללית פרימיום",
+    "category": "חלל",
+    "price": 40,
+    "premium": true,
+    "imagePath": "public/assets/tags/rocket-space-premium.webp",
+    "width": 900,
+    "height": 453,
+    "textArea": {
+      "xPercent": 25.7,
+      "yPercent": 33.7,
+      "widthPercent": 51,
+      "heightPercent": 37,
+      "textColor": "#FFFFFF",
+      "shadowColor": "rgba(5, 10, 28, 0.65)",
+      "maxChars": 10
+    }
+  },
+  {
+    "id": "soccer-black-yellow-premium",
+    "name": "כדורגל פרימיום",
+    "category": "ספורט",
+    "price": 40,
+    "premium": true,
+    "imagePath": "public/assets/tags/soccer-black-yellow-premium.webp",
+    "width": 900,
+    "height": 470,
+    "textArea": {
+      "xPercent": 11.4,
+      "yPercent": 33,
+      "widthPercent": 65.4,
+      "heightPercent": 44.7,
+      "textColor": "#FFFFFF",
+      "shadowColor": "rgba(0, 0, 0, 0.72)",
+      "maxChars": 10
+    }
+  },
+  {
+    "id": "crown-pink",
+    "name": "כתר נסיכה ורוד",
+    "category": "נסיכות",
+    "price": 25,
+    "premium": false,
+    "imagePath": "public/assets/tags/crown-pink.webp",
+    "width": 900,
+    "height": 359,
+    "textArea": {
+      "xPercent": 50.1,
+      "yPercent": 17.3,
+      "widthPercent": 38.4,
+      "heightPercent": 73.2,
+      "textColor": "#FFFFFF",
+      "shadowColor": "rgba(130, 32, 68, 0.42)",
+      "maxChars": 9
+    }
+  },
+  {
+    "id": "heart-crown-purple",
+    "name": "לב עם כתר סגול",
+    "category": "נסיכות",
+    "price": 25,
+    "premium": false,
+    "imagePath": "public/assets/tags/heart-crown-purple.webp",
+    "width": 900,
+    "height": 347,
+    "textArea": {
+      "xPercent": 48.4,
+      "yPercent": 12.6,
+      "widthPercent": 39.8,
+      "heightPercent": 75.6,
+      "textColor": "#FFFFFF",
+      "shadowColor": "rgba(56, 26, 98, 0.45)",
+      "maxChars": 9
+    }
+  },
+  {
+    "id": "carriage-purple",
+    "name": "כרכרת נסיכה",
+    "category": "נסיכות",
+    "price": 25,
+    "premium": false,
+    "imagePath": "public/assets/tags/carriage-purple.webp",
+    "width": 900,
+    "height": 371,
+    "textArea": {
+      "xPercent": 44.2,
+      "yPercent": 12.9,
+      "widthPercent": 43.6,
+      "heightPercent": 74.9,
+      "textColor": "#FFFFFF",
+      "shadowColor": "rgba(56, 26, 98, 0.45)",
+      "maxChars": 9
+    }
+  },
+  {
+    "id": "wand-pink",
+    "name": "שרביט קסם ורוד",
+    "category": "נסיכות",
+    "price": 25,
+    "premium": false,
+    "imagePath": "public/assets/tags/wand-pink.webp",
+    "width": 900,
+    "height": 368,
+    "textArea": {
+      "xPercent": 42.9,
+      "yPercent": 14.4,
+      "widthPercent": 44.1,
+      "heightPercent": 70.6,
+      "textColor": "#FFFFFF",
+      "shadowColor": "rgba(136, 36, 74, 0.40)",
+      "maxChars": 9
+    }
+  },
+  {
+    "id": "castle-magic-grey",
+    "name": "טירה קסומה",
+    "category": "נסיכות",
+    "price": 25,
+    "premium": false,
+    "imagePath": "public/assets/tags/castle-magic-grey.webp",
+    "width": 900,
+    "height": 400,
+    "textArea": {
+      "xPercent": 6,
+      "yPercent": 28,
+      "widthPercent": 44.8,
+      "heightPercent": 61.4,
+      "textColor": "#FFFFFF",
+      "shadowColor": "rgba(55, 58, 66, 0.45)",
+      "maxChars": 9
+    }
+  },
+  {
+    "id": "castle-princess-magenta",
+    "name": "טירת נסיכה מגנטה",
+    "category": "נסיכות",
+    "price": 25,
+    "premium": false,
+    "imagePath": "public/assets/tags/castle-princess-magenta.webp",
+    "width": 900,
+    "height": 336,
+    "textArea": {
+      "xPercent": 55.5,
+      "yPercent": 18,
+      "widthPercent": 32.5,
+      "heightPercent": 64,
+      "textColor": "#FFFFFF",
+      "shadowColor": "rgba(130, 22, 60, 0.48)",
+      "maxChars": 9
+    }
+  },
+  {
+    "id": "unicorn-purple",
+    "name": "חד קרן סגול",
+    "category": "קסם",
+    "price": 25,
+    "premium": false,
+    "imagePath": "public/assets/tags/unicorn-purple.webp",
+    "width": 900,
+    "height": 492,
+    "textArea": {
+      "xPercent": 6,
+      "yPercent": 28,
+      "widthPercent": 41,
+      "heightPercent": 56,
+      "textColor": "#FFFFFF",
+      "shadowColor": "rgba(66, 38, 108, 0.42)",
+      "maxChars": 9
+    }
+  },
+  {
+    "id": "cloud-star-mint",
+    "name": "ענן כוכב טורקיז",
+    "category": "קסם",
+    "price": 25,
+    "premium": false,
+    "imagePath": "public/assets/tags/cloud-star-mint.webp",
+    "width": 900,
+    "height": 392,
+    "textArea": {
+      "xPercent": 4.5,
+      "yPercent": 18.6,
+      "widthPercent": 43.8,
+      "heightPercent": 68.9,
+      "textColor": "#FFFFFF",
+      "shadowColor": "rgba(28, 92, 84, 0.42)",
+      "maxChars": 9
+    }
+  },
+  {
+    "id": "rainbow-cloud-blue",
+    "name": "קשת בענן תכלת",
+    "category": "קסם",
+    "price": 25,
+    "premium": false,
+    "imagePath": "public/assets/tags/rainbow-cloud-blue.webp",
+    "width": 900,
+    "height": 405,
+    "textArea": {
+      "xPercent": 6.9,
+      "yPercent": 24.7,
+      "widthPercent": 40.9,
+      "heightPercent": 62,
+      "textColor": "#FFFFFF",
+      "shadowColor": "rgba(32, 74, 122, 0.42)",
+      "maxChars": 9
+    }
+  },
+  {
+    "id": "moon-sleepy-blue",
+    "name": "ירח ישן",
+    "category": "קסם",
+    "price": 25,
+    "premium": false,
+    "imagePath": "public/assets/tags/moon-sleepy-blue.webp",
+    "width": 900,
+    "height": 426,
+    "textArea": {
+      "xPercent": 6.9,
+      "yPercent": 27.4,
+      "widthPercent": 41.2,
+      "heightPercent": 62.7,
+      "textColor": "#FFFFFF",
+      "shadowColor": "rgba(28, 46, 86, 0.46)",
+      "maxChars": 9
+    }
+  },
+  {
+    "id": "monster-purple",
+    "name": "מפלצת מתוקה סגול",
+    "category": "קסם",
+    "price": 25,
+    "premium": false,
+    "imagePath": "public/assets/tags/monster-purple.webp",
+    "width": 900,
+    "height": 312,
+    "textArea": {
+      "xPercent": 44,
+      "yPercent": 20,
+      "widthPercent": 43,
+      "heightPercent": 62,
+      "textColor": "#FFFFFF",
+      "shadowColor": "rgba(44, 18, 78, 0.48)",
+      "maxChars": 10
+    }
+  },
+  {
+    "id": "troll-little-purple",
+    "name": "טרול סגול",
+    "category": "קסם",
+    "price": 25,
+    "premium": false,
+    "imagePath": "public/assets/tags/troll-little-purple.webp",
+    "width": 900,
+    "height": 378,
+    "textArea": {
+      "xPercent": 49,
+      "yPercent": 36,
+      "widthPercent": 38,
+      "heightPercent": 50,
+      "textColor": "#FFFFFF",
+      "shadowColor": "rgba(42, 22, 92, 0.5)",
+      "maxChars": 9
+    }
+  },
+  {
+    "id": "soccer-green",
+    "name": "כדורגל ירוק",
+    "category": "ספורט",
+    "price": 25,
+    "premium": false,
+    "imagePath": "public/assets/tags/soccer-green.webp",
+    "width": 900,
+    "height": 325,
+    "textArea": {
+      "xPercent": 32,
+      "yPercent": 25,
+      "widthPercent": 55,
+      "heightPercent": 58,
+      "textColor": "#FFFFFF",
+      "shadowColor": "rgba(10, 38, 16, 0.55)",
+      "maxChars": 10
+    }
+  },
+  {
+    "id": "basketball-orange",
+    "name": "כדורסל כתום",
+    "category": "ספורט",
+    "price": 25,
+    "premium": false,
+    "imagePath": "public/assets/tags/basketball-orange.webp",
+    "width": 900,
+    "height": 353,
+    "textArea": {
+      "xPercent": 45.6,
+      "yPercent": 16.5,
+      "widthPercent": 44.7,
+      "heightPercent": 74.6,
+      "textColor": "#FFFFFF",
+      "shadowColor": "rgba(128, 38, 0, 0.48)",
+      "maxChars": 9
+    }
+  },
+  {
+    "id": "trophy-blue",
+    "name": "גביע אלופים",
+    "category": "ספורט",
+    "price": 25,
+    "premium": false,
+    "imagePath": "public/assets/tags/trophy-blue.webp",
+    "width": 900,
+    "height": 356,
+    "textArea": {
+      "xPercent": 48,
+      "yPercent": 28,
+      "widthPercent": 39,
+      "heightPercent": 56,
+      "textColor": "#FFFFFF",
+      "shadowColor": "rgba(12, 30, 88, 0.52)",
+      "maxChars": 9
+    }
+  },
+  {
+    "id": "goalie-navy",
+    "name": "כפפת שוער",
+    "category": "ספורט",
+    "price": 25,
+    "premium": false,
+    "imagePath": "public/assets/tags/goalie-navy.webp",
+    "width": 900,
+    "height": 381,
+    "textArea": {
+      "xPercent": 45,
+      "yPercent": 32,
+      "widthPercent": 42,
+      "heightPercent": 52,
+      "textColor": "#FFFFFF",
+      "shadowColor": "rgba(6, 16, 48, 0.58)",
+      "maxChars": 9
+    }
+  },
+  {
+    "id": "tennis-lime",
+    "name": "טניס ירוק",
+    "category": "ספורט",
+    "price": 25,
+    "premium": false,
+    "imagePath": "public/assets/tags/tennis-lime.webp",
+    "width": 900,
+    "height": 338,
+    "textArea": {
+      "xPercent": 48,
+      "yPercent": 30,
+      "widthPercent": 39,
+      "heightPercent": 54,
+      "textColor": "#FFFFFF",
+      "shadowColor": "rgba(66, 88, 8, 0.48)",
+      "maxChars": 9
+    }
+  },
+  {
+    "id": "astronaut-black",
+    "name": "אסטרונאוט",
+    "category": "חלל",
+    "price": 25,
+    "premium": false,
+    "imagePath": "public/assets/tags/astronaut-black.webp",
+    "width": 900,
+    "height": 380,
+    "textArea": {
+      "xPercent": 36,
+      "yPercent": 20,
+      "widthPercent": 50,
+      "heightPercent": 60,
+      "textColor": "#FFFFFF",
+      "shadowColor": "rgba(0, 0, 0, 0.65)",
+      "maxChars": 10
+    }
+  },
+  {
+    "id": "ufo-navy",
+    "name": "חללית חייזרים",
+    "category": "חלל",
+    "price": 25,
+    "premium": false,
+    "imagePath": "public/assets/tags/ufo-navy.webp",
+    "width": 900,
+    "height": 358,
+    "textArea": {
+      "xPercent": 41,
+      "yPercent": 20,
+      "widthPercent": 46,
+      "heightPercent": 60,
+      "textColor": "#FFFFFF",
+      "shadowColor": "rgba(4, 10, 26, 0.62)",
+      "maxChars": 10
+    }
+  },
+  {
+    "id": "saturn-navy",
+    "name": "כוכב שבתאי",
+    "category": "חלל",
+    "price": 25,
+    "premium": false,
+    "imagePath": "public/assets/tags/saturn-navy.webp",
+    "width": 900,
+    "height": 326,
+    "textArea": {
+      "xPercent": 44,
+      "yPercent": 20,
+      "widthPercent": 43,
+      "heightPercent": 60,
+      "textColor": "#FFFFFF",
+      "shadowColor": "rgba(12, 24, 42, 0.56)",
+      "maxChars": 9
+    }
+  },
+  {
+    "id": "robot-teal",
+    "name": "רובוט",
+    "category": "חלל",
+    "price": 25,
+    "premium": false,
+    "imagePath": "public/assets/tags/robot-teal.webp",
+    "width": 900,
+    "height": 351,
+    "textArea": {
+      "xPercent": 42,
+      "yPercent": 26,
+      "widthPercent": 45,
+      "heightPercent": 56,
+      "textColor": "#FFFFFF",
+      "shadowColor": "rgba(12, 40, 52, 0.54)",
+      "maxChars": 9
+    }
+  },
+  {
+    "id": "alien-green",
+    "name": "חייזר ירוק",
+    "category": "חלל",
+    "price": 25,
+    "premium": false,
+    "imagePath": "public/assets/tags/alien-green.webp",
+    "width": 900,
+    "height": 347,
+    "textArea": {
+      "xPercent": 40,
+      "yPercent": 28.3,
+      "widthPercent": 47,
+      "heightPercent": 56,
+      "textColor": "#FFFFFF",
+      "shadowColor": "rgba(28, 48, 12, 0.54)",
+      "maxChars": 10
+    }
+  },
+  {
+    "id": "dino-stego-blue",
+    "name": "סטגוזאורוס תכלת",
+    "category": "דינוזאורים",
+    "price": 25,
+    "premium": false,
+    "imagePath": "public/assets/tags/dino-stego-blue.webp",
+    "width": 900,
+    "height": 357,
+    "textArea": {
+      "xPercent": 6,
+      "yPercent": 28,
+      "widthPercent": 36,
+      "heightPercent": 56,
+      "textColor": "#FFFFFF",
+      "shadowColor": "rgba(42, 62, 74, 0.44)",
+      "maxChars": 9
+    }
+  },
+  {
+    "id": "dino-trex-beige",
+    "name": "טי-רקס בז'",
+    "category": "דינוזאורים",
+    "price": 25,
+    "premium": false,
+    "imagePath": "public/assets/tags/dino-trex-beige.webp",
+    "width": 900,
+    "height": 362,
+    "textArea": {
+      "xPercent": 6,
+      "yPercent": 28.7,
+      "widthPercent": 51,
+      "heightPercent": 61.2,
+      "textColor": "#FFFFFF",
+      "shadowColor": "rgba(92, 70, 42, 0.44)",
+      "maxChars": 9
+    }
+  },
+  {
+    "id": "dino-tricera-lilac",
+    "name": "טריצרטופס לילך",
+    "category": "דינוזאורים",
+    "price": 25,
+    "premium": false,
+    "imagePath": "public/assets/tags/dino-tricera-lilac.webp",
+    "width": 900,
+    "height": 369,
+    "textArea": {
+      "xPercent": 6,
+      "yPercent": 30,
+      "widthPercent": 44,
+      "heightPercent": 54,
+      "textColor": "#FFFFFF",
+      "shadowColor": "rgba(74, 48, 78, 0.44)",
+      "maxChars": 9
+    }
+  },
+  {
+    "id": "dino-ankylo-slate",
+    "name": "אנקילוזאורוס אפור",
+    "category": "דינוזאורים",
+    "price": 25,
+    "premium": false,
+    "imagePath": "public/assets/tags/dino-ankylo-slate.webp",
+    "width": 900,
+    "height": 338,
+    "textArea": {
+      "xPercent": 2.7,
+      "yPercent": 22.4,
+      "widthPercent": 35,
+      "heightPercent": 60,
+      "textColor": "#FFFFFF",
+      "shadowColor": "rgba(32, 42, 52, 0.48)",
+      "maxChars": 9
+    }
+  },
+  {
+    "id": "dino-para-yellow",
+    "name": "דינוזאור צהוב",
+    "category": "דינוזאורים",
+    "price": 25,
+    "premium": false,
+    "imagePath": "public/assets/tags/dino-para-yellow.webp",
+    "width": 900,
+    "height": 373,
+    "textArea": {
+      "xPercent": 6,
+      "yPercent": 30,
+      "widthPercent": 43,
+      "heightPercent": 54,
+      "textColor": "#FFFFFF",
+      "shadowColor": "rgba(136, 94, 18, 0.42)",
+      "maxChars": 9
+    }
+  },
+  {
+    "id": "dino-bronto-sage",
+    "name": "דינוזאור חמוד ירוק",
+    "category": "דינוזאורים",
+    "price": 25,
+    "premium": false,
+    "imagePath": "public/assets/tags/dino-bronto-sage.webp",
+    "width": 815,
+    "height": 414,
+    "textArea": {
+      "xPercent": 8.7,
+      "yPercent": 28,
+      "widthPercent": 52.8,
+      "heightPercent": 62.7,
+      "textColor": "#FFFFFF",
+      "shadowColor": "rgba(66, 78, 42, 0.44)",
+      "maxChars": 9
+    }
+  },
+  {
+    "id": "dino-jungle-green",
+    "name": "דינוזאור ג'ונגל",
+    "category": "דינוזאורים",
+    "price": 25,
+    "premium": false,
+    "imagePath": "public/assets/tags/dino-jungle-green.webp",
+    "width": 900,
+    "height": 391,
+    "textArea": {
+      "xPercent": 36,
+      "yPercent": 28,
+      "widthPercent": 51,
+      "heightPercent": 56,
+      "textColor": "#FFFFFF",
+      "shadowColor": "rgba(12, 34, 16, 0.56)",
+      "maxChars": 10
+    }
+  },
+  {
+    "id": "elephant-navy",
+    "name": "פיל חמוד כחול",
+    "category": "חיות",
+    "price": 25,
+    "premium": false,
+    "imagePath": "public/assets/tags/elephant-navy.webp",
+    "width": 900,
+    "height": 373,
+    "textArea": {
+      "xPercent": 44,
+      "yPercent": 20,
+      "widthPercent": 43,
+      "heightPercent": 60,
+      "textColor": "#FFFFFF",
+      "shadowColor": "rgba(8, 18, 48, 0.58)",
+      "maxChars": 9
+    }
+  },
+  {
+    "id": "lion-brown",
+    "name": "אריה חום",
+    "category": "חיות",
+    "price": 25,
+    "premium": false,
+    "imagePath": "public/assets/tags/lion-brown.webp",
+    "width": 900,
+    "height": 386,
+    "textArea": {
+      "xPercent": 33.8,
+      "yPercent": 21.4,
+      "widthPercent": 52.9,
+      "heightPercent": 63.5,
+      "textColor": "#FFFFFF",
+      "shadowColor": "rgba(44, 22, 6, 0.55)",
+      "maxChars": 10
+    }
+  },
+  {
+    "id": "monkey-brown",
+    "name": "קוף חמוד",
+    "category": "חיות",
+    "price": 25,
+    "premium": false,
+    "imagePath": "public/assets/tags/monkey-brown.webp",
+    "width": 900,
+    "height": 354,
+    "textArea": {
+      "xPercent": 36,
+      "yPercent": 28,
+      "widthPercent": 51,
+      "heightPercent": 56,
+      "textColor": "#FFFFFF",
+      "shadowColor": "rgba(38, 22, 8, 0.56)",
+      "maxChars": 10
+    }
+  },
+  {
+    "id": "crocodile-green",
+    "name": "תנין ירוק",
+    "category": "חיות",
+    "price": 25,
+    "premium": false,
+    "imagePath": "public/assets/tags/crocodile-green.webp",
+    "width": 900,
+    "height": 287,
+    "textArea": {
+      "xPercent": 47,
+      "yPercent": 22,
+      "widthPercent": 41,
+      "heightPercent": 60,
+      "textColor": "#FFFFFF",
+      "shadowColor": "rgba(10, 34, 16, 0.55)",
+      "maxChars": 9
+    }
+  },
+  {
+    "id": "jungle-leaves-green",
+    "name": "עלי ג'ונגל",
+    "category": "חיות",
+    "price": 25,
+    "premium": false,
+    "imagePath": "public/assets/tags/jungle-leaves-green.webp",
+    "width": 900,
+    "height": 355,
+    "textArea": {
+      "xPercent": 36,
+      "yPercent": 26,
+      "widthPercent": 51,
+      "heightPercent": 58,
+      "textColor": "#FFFFFF",
+      "shadowColor": "rgba(10, 34, 16, 0.55)",
+      "maxChars": 10
+    }
+  },
+  {
+    "id": "beach-pink",
+    "name": "חוף ורוד",
+    "category": "קיץ וים",
+    "price": 25,
+    "premium": false,
+    "imagePath": "public/assets/tags/beach-pink.webp",
+    "width": 900,
+    "height": 284,
+    "textArea": {
+      "xPercent": 49,
+      "yPercent": 20,
+      "widthPercent": 39.3,
+      "heightPercent": 70.5,
+      "textColor": "#FFFFFF",
+      "shadowColor": "rgba(130, 42, 66, 0.42)",
+      "maxChars": 9
+    }
+  },
+  {
+    "id": "beach-turquoise",
+    "name": "חוף טורקיז",
+    "category": "קיץ וים",
+    "price": 25,
+    "premium": false,
+    "imagePath": "public/assets/tags/beach-turquoise.webp",
+    "width": 900,
+    "height": 343,
+    "textArea": {
+      "xPercent": 41.5,
+      "yPercent": 21.9,
+      "widthPercent": 46.8,
+      "heightPercent": 55.8,
+      "textColor": "#FFFFFF",
+      "shadowColor": "rgba(14, 78, 78, 0.46)",
+      "maxChars": 9
+    }
+  },
+  {
+    "id": "palm-space-navy",
+    "name": "דקל וכוכבים",
+    "category": "קיץ וים",
+    "price": 25,
+    "premium": false,
+    "imagePath": "public/assets/tags/palm-space-navy.webp",
+    "width": 900,
+    "height": 312,
+    "textArea": {
+      "xPercent": 49.7,
+      "yPercent": 18.3,
+      "widthPercent": 38.9,
+      "heightPercent": 67.2,
+      "textColor": "#FFFFFF",
+      "shadowColor": "rgba(8, 18, 52, 0.58)",
+      "maxChars": 9
+    }
+  },
+  {
+    "id": "troll-surfing-blue",
+    "name": "טרול גולש",
+    "category": "קיץ וים",
+    "price": 25,
+    "premium": false,
+    "imagePath": "public/assets/tags/troll-surfing-blue.webp",
+    "width": 900,
+    "height": 408,
+    "textArea": {
+      "xPercent": 49,
+      "yPercent": 18,
+      "widthPercent": 38,
+      "heightPercent": 64,
+      "textColor": "#FFFFFF",
+      "shadowColor": "rgba(15, 38, 68, 0.52)",
+      "maxChars": 9
+    }
+  }
+]

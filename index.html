@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>שמותיק | תגי שם ותגי מזוודה בתלת-ממד</title>
+  <meta
+    name="description"
+    content="שמותיק — תגי שם מעוצבים, תגי מזוודה, תגי אופסט ב-10 ₪ ותגיות אלרגיה בהדפסת תלת-ממד. הקלידו שם, בחרו צבע, ראו תצוגה חיה והזמינו בקליק בוואטסאפ."
+  />
+  <meta name="theme-color" content="#FF5C7A" />
+
+  <!-- Open Graph / WhatsApp Link Preview
+       Tip: Once deployed to your final domain (e.g. Netlify / GitHub Pages),
+       update og:image & og:url to your full https:// URL so WhatsApp always fetches the banner. -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="he_IL" />
+  <meta property="og:site_name" content="שמותיק" />
+  <meta property="og:title" content="שמותיק | הקלידו שם — וראו מיד איך התג נראה!" />
+  <meta
+    property="og:description"
+    content="40+ תגים מעוצבים לתיק, תגי מזוודה בהתאמה אישית ותגי אופסט ב-10 ₪. תצוגה חיה באתר, הנחת אחים ומשפחות מ-3 תגים והזמנה בקליק בוואטסאפ."
+  />
+  <meta property="og:image" content="./public/assets/og-share.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="שמותיק — תגי שם מעוצבים, תג מזוודה ותג אופסט בתלת-ממד בתצוגה חיה" />
+
+  <!-- Twitter / X & Telegram Large Preview Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="שמותיק | הקלידו שם — וראו מיד איך התג נראה!" />
+  <meta
+    name="twitter:description"
+    content="40+ תגים מעוצבים לתיק, תגי מזוודה בהתאמה אישית ותגי אופסט ב-10 ₪. תצוגה חיה באתר והזמנה בקליק בוואטסאפ."
+  />
+  <meta name="twitter:image" content="./public/assets/og-share.jpg" />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23FF5C7A'/%3E%3Crect x='4' y='9' width='20' height='14' rx='6' fill='%23FFFDF9'/%3E%3Ccircle cx='25' cy='16' r='3.5' stroke='%23FFFDF9' stroke-width='2.4' fill='%23FF5C7A'/%3E%3Ccircle cx='10.5' cy='16' r='2.3' fill='%23FFD24C'/%3E%3C/svg%3E"
+  />
+
+  <!-- Preload bundled tag fonts (Gan CLM for theme tags, Noot for offset tags) -->
+  <link
+    rel="preload"
+    href="./public/fonts/GanCLM-Bold.otf"
+    as="font"
+    type="font/otf"
+    crossorigin
+  />
+  <link
+    rel="preload"
+    href="./public/fonts/noot-regular.ttf"
+    as="font"
+    type="font/ttf"
+    crossorigin
+  />
+
+  <!-- Clean modern Hebrew UI & luggage-tag fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="./src/styles.css" />
+</head>
+<body>
+  <!-- Top Brothers & Family Discount Promo Bar -->
+  <div class="promo-bar" role="banner">
+    <div class="container promo-bar__inner">
+      <span class="promo-bar__badge">הנחת אחים ומשפחות</span>
+      <span class="promo-bar__text" id="promoBarText">
+        מ-3 תגים ומעלה מכל סוג בסל אחד — הנחה אוטומטית על כל תג וחוסכים במשלוח!
+      </span>
+    </div>
+  </div>
+
+  <!-- Site Header -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a href="#top" class="brand" aria-label="שמותיק דף הבית">
+        <span class="brand__mark" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
+            <rect x="2" y="6" width="21" height="16" rx="7" fill="currentColor" />
+            <circle cx="23.5" cy="14" r="3.5" stroke="currentColor" stroke-width="2.4" fill="#FFFDF9" />
+            <circle cx="9" cy="14" r="2.2" fill="#FFD24C" />
+            <rect x="13" y="12.4" width="6.5" height="3.2" rx="1.6" fill="#FFFFFF" />
+          </svg>
+        </span>
+        <span class="brand__copy">
+          <span class="brand__name">שמותיק</span>
+          <span class="brand__sub">תגי שם ומזוודה בתלת-ממד</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="ניווט ראשי">
+        <a href="#brothers" class="site-nav__link">מחירון והנחת אחים ומשפחות</a>
+      </nav>
+
+      <button type="button" class="cart-trigger" id="headerCartBtn" aria-label="פתיחת סל ההזמנה">
+        <svg class="cart-trigger__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="9" cy="21" r="1"></circle>
+          <circle cx="20" cy="21" r="1"></circle>
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+        </svg>
+        <span class="cart-trigger__label">הסל שלי</span>
+        <span class="cart-trigger__count" id="headerCartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero__inner">
+        <div class="hero__pills">
+          <span class="trust-pill">הדפסת תלת-ממד איכותית</span>
+          <span class="trust-pill">עמיד במים ובשמש</span>
+          <span class="trust-pill">לתיק, לקלמר, לבקבוק ולמזוודה</span>
+        </div>
+
+        <h1 class="hero__title">
+          הקלידו שם —
+          <span class="hero__title-accent">וראו מיד איך התג נראה!</span>
+        </h1>
+        <p class="hero__subtitle">
+          בחרו סוג תג, התאימו שם וצבעים בתצוגה חיה, צרפו תגים לאחים ולכל המשפחה בסל אחד,
+          ושלחו הזמנה ישירות בוואטסאפ.
+        </p>
+      </div>
+    </section>
+
+    <!-- Primary 4-Tab Product Switcher -->
+    <section class="product-tabs-section" aria-label="סוגי התגים">
+      <div class="container">
+        <div class="product-tabs" id="productTabs" role="tablist" aria-label="בחירת סוג תג">
+          <button
+            type="button"
+            class="product-tab is-active"
+            id="tab-theme"
+            role="tab"
+            aria-selected="true"
+            aria-controls="panel-theme"
+            data-tab="theme"
+          >
+            <span class="product-tab__icon" aria-hidden="true">🎨</span>
+            <span class="product-tab__text">
+              <span class="product-tab__title">תגים מעוצבים</span>
+              <span class="product-tab__sub">43 דגמים לתיק ולקלמר</span>
+            </span>
+          </button>
+
+          <button
+            type="button"
+            class="product-tab"
+            id="tab-luggage"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panel-luggage"
+            data-tab="luggage"
+          >
+            <span class="product-tab__icon" aria-hidden="true">✈️</span>
+            <span class="product-tab__text">
+              <span class="product-tab__title">תגי מזוודה</span>
+              <span class="product-tab__sub">שם, כתובת, טלפון וצבע</span>
+            </span>
+          </button>
+
+          <button
+            type="button"
+            class="product-tab"
+            id="tab-offset"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panel-offset"
+            data-tab="offset"
+          >
+            <span class="product-tab__icon" aria-hidden="true">✨</span>
+            <span class="product-tab__text">
+              <span class="product-tab__title">תגי אופסט</span>
+              <span class="product-tab__sub">2 צבעים • רק ₪10</span>
+            </span>
+          </button>
+
+          <button
+            type="button"
+            class="product-tab"
+            id="tab-specials"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panel-specials"
+            data-tab="specials"
+          >
+            <span class="product-tab__icon" aria-hidden="true">🩺</span>
+            <span class="product-tab__text">
+              <span class="product-tab__title">מיוחדים</span>
+              <span class="product-tab__sub">אפיפן, אלרגיות ובהזמנה</span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sticky Live Name Preview Bar (active for Theme, Luggage & Offset tabs) -->
+    <section class="preview-dock" id="previewDock" aria-label="הקלדת שם לתצוגה חיה">
+      <div class="container preview-dock__inner">
+        <div class="name-input-card">
+          <label for="childNameInput" class="name-input-card__label" id="previewDockLabel">
+            איזה שם נדפיס על התג?
+          </label>
+          <div class="name-input-row">
+            <div class="name-input-wrap">
+              <input
+                type="text"
+                id="childNameInput"
+                class="name-input"
+                placeholder="הקלידו שם (למשל: אריאל, נועה)"
+                maxlength="22"
+                autocomplete="off"
+                inputmode="text"
+                dir="auto"
+              />
+              <button
+                type="button"
+                id="clearNameBtn"
+                class="name-clear-btn"
+                aria-label="ניקוי השם"
+                hidden
+              >
+                ×
+              </button>
+            </div>
+            <div class="sample-chips" id="sampleChips" aria-label="שמות לדוגמה">
+              <!-- Populated by app.js -->
+            </div>
+          </div>
+          <div class="name-input-feedback" id="nameFeedback" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Tabbed Catalog Section -->
+    <section class="catalog-section" id="catalog">
+      <div class="container">
+        <!-- TAB PANEL 1: Theme Tags (Existing 40 Models) -->
+        <div
+          class="tab-panel"
+          id="panel-theme"
+          role="tabpanel"
+          aria-labelledby="tab-theme"
+        >
+          <div class="catalog-toolbar">
+            <div class="category-pills" id="categoryPills" role="tablist" aria-label="סינון לפי קטגוריה">
+              <!-- Populated by app.js -->
+            </div>
+            <div class="catalog-meta">
+              <span class="catalog-count" id="catalogCount">טוען דגמים...</span>
+              <span class="inventory-status" id="inventoryStatus" hidden></span>
+            </div>
+          </div>
+
+          <div class="catalog-grid" id="catalogGrid" aria-live="polite">
+            <!-- Populated by app.js -->
+          </div>
+        </div>
+
+        <!-- TAB PANEL 2: Luggage / Briefcase Tags -->
+        <div
+          class="tab-panel"
+          id="panel-luggage"
+          role="tabpanel"
+          aria-labelledby="tab-luggage"
+          hidden
+        >
+          <div class="luggage-banner">
+            <span class="luggage-banner__badge">הנחת משפחה לטיסה ✈️</span>
+            <span class="luggage-banner__text" id="luggageBannerText">
+              טסים יחד? הזמינו 3 תגים ומעלה (למזוודות או בשילוב תגים לילדים) וקבלו ₪5 הנחה על כל תג מזוודה!
+            </span>
+          </div>
+
+          <div class="luggage-studio" id="luggageStudio">
+            <!-- Left/Top: Live Recolorable 3D-Styled Luggage Tag Preview -->
+            <div class="luggage-studio__preview">
+              <div class="luggage-studio__badges">
+                <span class="tag-pill-badge">✈️ תג מזוודה גדול (8×12 ס"מ)</span>
+                <span class="tag-price-badge" id="luggagePriceBadge">₪45</span>
+              </div>
+
+              <div class="luggage-tag-stage">
+                <div
+                  class="luggage-tag-frame"
+                  id="luggageTagFrame"
+                  style="--luggage-accent: #F97429; --luggage-accent-dark: #C25010;"
+                >
+                  <div class="luggage-svg-host" id="luggageSvgHost" aria-hidden="true"></div>
+
+                  <!-- Live text overlays mapped to exact 3D print coordinates -->
+                  <div class="luggage-field luggage-field--name" id="luggageOverlayName" dir="auto">
+                    <span class="luggage-field__text" id="luggagePreviewName">נועה ישראלי</span>
+                  </div>
+                  <div class="luggage-field luggage-field--address" id="luggageOverlayAddress" dir="ltr">
+                    <span class="luggage-field__text" id="luggagePreviewAddress" dir="auto">רחוב הדוגמה 12</span>
+                  </div>
+                  <div class="luggage-field luggage-field--country" id="luggageOverlayCountry" dir="ltr">
+                    <span class="luggage-field__text" id="luggagePreviewCountry">Israel</span>
+                  </div>
+                  <div class="luggage-field luggage-field--phone" id="luggageOverlayPhone" dir="ltr">
+                    <span class="luggage-field__text" id="luggagePreviewPhone">972501234567</span>
+                  </div>
+                </div>
+              </div>
+
+              <p class="luggage-studio__hint">
+                השם מתעדכן בתצוגה חיה • הכתובת והטלפון מופיעים כדוגמה עד שתמלאו את הפרטים שלכם להזמנה
+              </p>
+            </div>
+
+            <!-- Right/Bottom: Customization & Order Form -->
+            <div class="luggage-studio__controls">
+              <div class="luggage-studio__head">
+                <h2 class="luggage-studio__title" id="luggageModelTitle">תג מזוודה מטוס</h2>
+                <p class="luggage-studio__sub">
+                  בסיס לבן נקי עם מסגרת, מטוס, אייקונים ופרטים אישיים בצבע ההדגשה שתבחרו.
+                </p>
+              </div>
+
+              <!-- Reusable Filament Color Swatch Picker -->
+              <div class="form-group">
+                <div class="form-label-row">
+                  <label class="form-label">בחרו צבע הדגשה (על בסיס לבן):</label>
+                  <span class="color-selected-pill" id="luggageSelectedColorLabel">כתום</span>
+                </div>
+                <div
+                  class="color-swatches"
+                  id="luggageColorSwatches"
+                  role="radiogroup"
+                  aria-label="בחירת צבע הדגשה לתג מזוודה"
+                >
+                  <!-- Populated by app.js -->
+                </div>
+              </div>
+
+              <!-- Name Field -->
+              <div class="form-group">
+                <label for="luggageNameInput" class="form-label">
+                  שם מלא להדפסה <span class="form-required">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="luggageNameInput"
+                  class="name-input"
+                  placeholder="בעברית או באנגלית (למשל: נועה ישראלי / Noa Israeli)"
+                  maxlength="22"
+                  autocomplete="name"
+                  dir="auto"
+                />
+              </div>
+
+              <!-- Address & Phone Fields (required when ordering) -->
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="luggageAddressInput" class="form-label">
+                    כתובת להדפסה על התג <span class="form-required">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="luggageAddressInput"
+                    class="name-input"
+                    placeholder="למשל: רחוב הדוגמה 12, עיר"
+                    maxlength="32"
+                    autocomplete="street-address"
+                    dir="auto"
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="luggagePhoneInput" class="form-label">
+                    מספר טלפון על התג <span class="form-required">*</span>
+                  </label>
+                  <input
+                    type="tel"
+                    id="luggagePhoneInput"
+                    class="name-input"
+                    placeholder="למשל: 972501234567 או 050-1234567"
+                    maxlength="18"
+                    autocomplete="tel"
+                    dir="ltr"
+                  />
+                </div>
+              </div>
+
+              <div class="luggage-meta-notes">
+                <span class="luggage-meta-pill">🌐 מדינה קבועה על התג: <strong>Israel</strong></span>
+                <span class="luggage-meta-note">הטלפון על התג לא חייב להיות המספר שממנו שולחים את הוואטסאפ.</span>
+              </div>
+
+              <div class="modal__error" id="luggageFormError" role="alert"></div>
+
+              <div class="luggage-studio__actions">
+                <button type="button" class="btn btn--primary btn--lg" id="luggageAddToCartBtn">
+                  + הוספה לסל (להנחת משפחה)
+                </button>
+                <button type="button" class="btn btn--whatsapp btn--lg" id="luggageDirectWaBtn">
+                  <svg class="wa-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12.03 2C6.5 2 2 6.48 2 12c0 1.96.56 3.79 1.54 5.33L2 22l4.82-1.48A9.96 9.96 0 0 0 12.03 22C17.55 22 22 17.52 22 12S17.55 2 12.03 2zm5.81 14.12c-.25.7-1.44 1.34-2 1.42-.51.08-1.17.11-1.89-.12-.44-.14-1-.33-1.72-.64-3.02-1.3-4.99-4.35-5.14-4.55-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.61-.38.81-.38.2 0 .4 0 .58.01.19.01.44-.07.68.52.25.6.85 2.08.93 2.23.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.54-.15.15-.31.32-.13.62.18.3.79 1.3 1.7 2.11 1.17 1.04 2.15 1.36 2.45 1.51.3.15.48.13.66-.08.18-.2.76-.88.96-1.18.2-.3.4-.25.68-.15.28.1 1.77.83 2.07.98.3.15.5.23.58.35.08.13.08.73-.17 1.43z"/>
+                  </svg>
+                  הזמנה מיידית בוואטסאפ
+                </button>
+              </div>
+
+              <p class="luggage-family-tip">
+                💡 טיפ למשפחות: כשמוסיפים תג לסל, הכתובת והטלפון נשארים מלאים כדי שתוכלו להוסיף בקלות את שאר בני המשפחה!
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB PANEL 3: Offset Name Tags (Exact 2D EDT+SDF Live Preview + 2-Color Picker) -->
+        <div
+          class="tab-panel"
+          id="panel-offset"
+          role="tabpanel"
+          aria-labelledby="tab-offset"
+          hidden
+        >
+          <div class="offset-banner">
+            <span class="offset-banner__badge">רק ₪10 לתג ✨</span>
+            <span class="offset-banner__text" id="offsetBannerText">
+              רק ₪10 לתג! בוחרים צבע לבסיס (תחתון) וצבע לאותיות (עליון) — תוספת מושלמת וחסכונית לסל!
+            </span>
+          </div>
+
+          <div class="offset-studio" id="offsetStudio">
+            <!-- Left/Top: Exact HiDPI 2D Canvas Preview (keychainPreview2d.js) -->
+            <div class="offset-studio__preview">
+              <div class="offset-studio__badges">
+                <span class="tag-pill-badge">✨ תג אופסט דו-שכבתי</span>
+                <span class="tag-price-badge" id="offsetPriceBadge">₪10</span>
+              </div>
+
+              <div class="offset-canvas-stage" id="offsetCanvasStage">
+                <canvas
+                  id="offsetPreviewCanvas"
+                  class="offset-preview-canvas"
+                  aria-label="תצוגה חיה לתג אופסט"
+                ></canvas>
+              </div>
+
+              <div class="offset-preview-legend">
+                <span class="offset-legend-chip">
+                  <i class="offset-legend-dot" id="offsetBaseLegendDot"></i>
+                  בסיס (תחתון): <strong id="offsetBaseLegendName">טורקיז</strong>
+                </span>
+                <span class="offset-legend-chip">
+                  <i class="offset-legend-dot" id="offsetTextLegendDot"></i>
+                  אותיות (עליון): <strong id="offsetTextLegendName">לבן</strong>
+                </span>
+                <button
+                  type="button"
+                  class="offset-swap-btn"
+                  id="offsetSwapColorsBtn"
+                  title="החלפה בין צבע הבסיס לצבע האותיות"
+                >
+                  ⇄ החלפת צבעים
+                </button>
+              </div>
+
+              <p class="luggage-studio__hint">
+                תצוגה מקדימה מדויקת לפי מידות ההדפסה בפועל (כולל הצמדת אותיות לחיזוק החיבורים וטבעת מחזיק מפתחות)
+              </p>
+            </div>
+
+            <!-- Right/Bottom: Name + Bottom Color + Top Color + Order CTAs -->
+            <div class="offset-studio__controls">
+              <div class="luggage-studio__head">
+                <h2 class="luggage-studio__title" id="offsetModelTitle">תג אופסט בהתאמה אישית</h2>
+                <p class="luggage-studio__sub">
+                  גזרת קונטור מעוגלת העוקבת בדיוק אחר צורת האותיות, עם אותיות בולטות בתלת-ממד ולולאה מובנית למחזיק מפתחות או לתיק.
+                </p>
+              </div>
+
+              <!-- Name Input -->
+              <div class="form-group">
+                <label for="offsetNameInput" class="form-label">
+                  שם להדפסה על התג <span class="form-required">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="offsetNameInput"
+                  class="name-input"
+                  placeholder="הקלידו שם בעברית (למשל: לביא, נועה, אריאל)"
+                  maxlength="14"
+                  autocomplete="off"
+                  dir="auto"
+                />
+                <div class="offset-niqqud-hint" id="offsetNiqqudHint" hidden>
+                  שימו לב: תגי אופסט מודפסים ללא ניקוד — הניקוד הוסר אוטומטית מהתצוגה.
+                </div>
+              </div>
+
+              <!-- Bottom (Back / Base) Color Picker -->
+              <div class="form-group">
+                <div class="form-label-row">
+                  <label class="form-label">צבע בסיס / גב (שכבה תחתונה):</label>
+                  <span class="color-selected-pill" id="offsetBaseColorLabel">טורקיז</span>
+                </div>
+                <div
+                  class="color-swatches"
+                  id="offsetBaseColorSwatches"
+                  role="radiogroup"
+                  aria-label="בחירת צבע בסיס תחתון לתג אופסט"
+                >
+                  <!-- Populated by app.js -->
+                </div>
+              </div>
+
+              <!-- Top (Font / Letters) Color Picker -->
+              <div class="form-group">
+                <div class="form-label-row">
+                  <label class="form-label">צבע אותיות / פונט (שכבה עליונה):</label>
+                  <span class="color-selected-pill" id="offsetTextColorLabel">לבן</span>
+                </div>
+                <div
+                  class="color-swatches"
+                  id="offsetTextColorSwatches"
+                  role="radiogroup"
+                  aria-label="בחירת צבע אותיות עליון לתג אופסט"
+                >
+                  <!-- Populated by app.js -->
+                </div>
+              </div>
+
+              <div class="offset-contrast-warning" id="offsetContrastWarning" hidden>
+                ⚠️ בחרתם את אותו הצבע לבסיס ולאותיות — מומלץ לבחור שני צבעים שונים כדי שהשם יבלוט בצורה ברורה!
+              </div>
+
+              <div class="modal__error" id="offsetFormError" role="alert"></div>
+
+              <div class="luggage-studio__actions">
+                <button type="button" class="btn btn--primary btn--lg" id="offsetAddToCartBtn">
+                  + הוספה לסל (₪10)
+                </button>
+                <button type="button" class="btn btn--whatsapp btn--lg" id="offsetDirectWaBtn">
+                  <svg class="wa-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12.03 2C6.5 2 2 6.48 2 12c0 1.96.56 3.79 1.54 5.33L2 22l4.82-1.48A9.96 9.96 0 0 0 12.03 22C17.55 22 22 17.52 22 12S17.55 2 12.03 2zm5.81 14.12c-.25.7-1.44 1.34-2 1.42-.51.08-1.17.11-1.89-.12-.44-.14-1-.33-1.72-.64-3.02-1.3-4.99-4.35-5.14-4.55-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.61-.38.81-.38.2 0 .4 0 .58.01.19.01.44-.07.68.52.25.6.85 2.08.93 2.23.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.54-.15.15-.31.32-.13.62.18.3.79 1.3 1.7 2.11 1.17 1.04 2.15 1.36 2.45 1.51.3.15.48.13.66-.08.18-.2.76-.88.96-1.18.2-.3.4-.25.68-.15.28.1 1.77.83 2.07.98.3.15.5.23.58.35.08.13.08.73-.17 1.43z"/>
+                  </svg>
+                  הזמנה מיידית בוואטסאפ
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB PANEL 4: Specials (EpiPen / Allergy & Custom Requests) -->
+        <div
+          class="tab-panel"
+          id="panel-specials"
+          role="tabpanel"
+          aria-labelledby="tab-specials"
+          hidden
+        >
+          <div class="special-card" id="special">
+            <div class="special-card__media">
+              <div class="special-card__badge">דוגמה להזמנה מיוחדת</div>
+              <img
+                src="./public/assets/special/epipen-sesame.webp"
+                alt="דוגמה לתגית אלרגיה לשומשום עם סימון מזרק אפיפן בתיק מתוצרת שמותיק"
+                class="special-card__img"
+                loading="lazy"
+              />
+            </div>
+
+            <div class="special-card__content">
+              <span class="section-eyebrow">התאמה אישית מלאה</span>
+              <h2 class="section-title">מכינים גם תגיות אלרגיה (אפיפן) והזמנות מיוחדות!</h2>
+              <p class="special-card__text">
+                יש לילד אלרגיה שחשוב שתהיה בולטת על התיק? רוצים סימון ברור שיש מזרק אפיפן בתיק,
+                עיצוב דמות שלא מופיעה בקטלוג, או תגים תואמים לכל ילדי הגן?
+                אנחנו מעצבים ומדפיסים במיוחד בשבילכם.
+              </p>
+              <ul class="special-list">
+                <li>תגיות אזהרה לאלרגיות (שומשום, בוטנים, חלב, גלוטן ועוד)</li>
+                <li>סימון בולט וברור למזרק אפיפן בתיק הגן או בית הספר</li>
+                <li>אפשרות להוספת מספר טלפון של ההורים או עיצוב אישי מאפס</li>
+              </ul>
+              <a
+                href="#"
+                id="specialOrderWaBtn"
+                class="btn btn--whatsapp btn--lg"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg class="wa-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12.03 2C6.5 2 2 6.48 2 12c0 1.96.56 3.79 1.54 5.33L2 22l4.82-1.48A9.96 9.96 0 0 0 12.03 22C17.55 22 22 17.52 22 12S17.55 2 12.03 2zm5.81 14.12c-.25.7-1.44 1.34-2 1.42-.51.08-1.17.11-1.89-.12-.44-.14-1-.33-1.72-.64-3.02-1.3-4.99-4.35-5.14-4.55-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.61-.38.81-.38.2 0 .4 0 .58.01.19.01.44-.07.68.52.25.6.85 2.08.93 2.23.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.54-.15.15-.31.32-.13.62.18.3.79 1.3 1.7 2.11 1.17 1.04 2.15 1.36 2.45 1.51.3.15.48.13.66-.08.18-.2.76-.88.96-1.18.2-.3.4-.25.68-.15.28.1 1.77.83 2.07.98.3.15.5.23.58.35.08.13.08.73-.17 1.43z"/>
+                </svg>
+                דברו איתנו להזמנה מיוחדת בוואטסאפ
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Brothers & Family Discount Section -->
+    <section class="brothers-section" id="brothers">
+      <div class="container">
+        <div class="brothers-card">
+          <div class="brothers-card__header">
+            <span class="section-eyebrow">הכי משתלם למשפחות</span>
+            <h2 class="section-title">הנחת אחים ומשפחות — חוסכים על התגים ועל המשלוח</h2>
+            <p class="section-lead">
+              בין אם מזמינים תגי תיק לאחים ולחברים או תגי מזוודה לכל המשפחה לפני הטיסה —
+              מ-3 תגים ומעלה בסל אחד מקבלים מחיר מיוחד וחוסכים עלות משלוח!
+            </p>
+          </div>
+
+          <div class="price-compare" aria-label="מחירון והנחת אחים ומשפחות">
+            <div class="price-compare__head" aria-hidden="true">
+              <span>סוג התג</span>
+              <span>1–2 תגים</span>
+              <span class="price-compare__head-deal">3+ תגים (אחים ומשפחה)</span>
+            </div>
+
+            <div class="price-compare__row">
+              <div class="price-compare__product">
+                <span class="price-compare__icon" aria-hidden="true">🎨</span>
+                <div>
+                  <strong>תג מעוצב רגיל</strong>
+                  <span class="price-compare__note">35 דגמים לתיק ולקלמר</span>
+                </div>
+              </div>
+              <div class="price-compare__regular" id="tierStdPrice">₪25</div>
+              <div class="price-compare__deal">
+                <strong id="tierStdDealPrice">₪23</strong>
+                <span id="tierStdDealNote">3 ב-₪69</span>
+              </div>
+            </div>
+
+            <div class="price-compare__row">
+              <div class="price-compare__product">
+                <span class="price-compare__icon" aria-hidden="true">⭐</span>
+                <div>
+                  <strong>תג פרימיום</strong>
+                  <span class="price-compare__note">דגמים גדולים עם מסגרת מלאה</span>
+                </div>
+              </div>
+              <div class="price-compare__regular" id="tierPremPrice">₪40</div>
+              <div class="price-compare__deal">
+                <strong id="tierPremDealPrice">₪35</strong>
+                <span id="tierPremDealNote">₪5 הנחה לתג</span>
+              </div>
+            </div>
+
+            <div class="price-compare__row">
+              <div class="price-compare__product">
+                <span class="price-compare__icon" aria-hidden="true">✈️</span>
+                <div>
+                  <strong>תג מזוודה</strong>
+                  <span class="price-compare__note">שם, כתובת, טלפון ובחירת צבע</span>
+                </div>
+              </div>
+              <div class="price-compare__regular" id="tierLuggagePrice">₪45</div>
+              <div class="price-compare__deal">
+                <strong id="tierLuggageDealPrice">₪40</strong>
+                <span id="tierLuggageDealNote">₪5 הנחה לתג</span>
+              </div>
+            </div>
+
+            <div class="price-compare__row">
+              <div class="price-compare__product">
+                <span class="price-compare__icon" aria-hidden="true">✨</span>
+                <div>
+                  <strong>תג אופסט</strong>
+                  <span class="price-compare__note">דו-שכבתי ב-2 צבעים לבחירה</span>
+                </div>
+              </div>
+              <div class="price-compare__regular" id="tierOffsetPrice">₪10</div>
+              <div class="price-compare__deal price-compare__deal--flat">
+                <strong id="tierOffsetDealPrice">₪10</strong>
+                <span id="tierOffsetDealNote">מחיר קבוע • נספר ל-3+!</span>
+              </div>
+            </div>
+          </div>
+
+          <p class="brothers-card__footnote">
+            ✨ אפשר לשלב בחופשיות בין כל הסוגים והשמות באותו הסל — ההנחה מופעלת אוטומטית מהתג השלישי!
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div class="site-footer__brand">
+        <strong>שמותיק</strong> — תגי שם ומזוודה בתלת-ממד שמחים, עמידים ואישיים.
+      </div>
+      <div class="site-footer__links">
+        <a href="#catalog" data-jump-tab="theme">תגים מעוצבים</a>
+        <a href="#catalog" data-jump-tab="luggage">תגי מזוודה</a>
+        <a href="#catalog" data-jump-tab="offset">תגי אופסט</a>
+        <a href="#catalog" data-jump-tab="specials">מיוחדים</a>
+        <a href="#brothers">הנחת אחים ומשפחות</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Sticky Bottom Floating Cart Bar (appears when cart has items) -->
+  <div class="floating-cart-bar" id="floatingCartBar" hidden>
+    <div class="container floating-cart-bar__inner">
+      <div class="floating-cart-bar__info">
+        <span class="floating-cart-bar__summary" id="floatingCartSummary"></span>
+        <span class="floating-cart-bar__nudge" id="floatingCartNudge"></span>
+      </div>
+      <button type="button" class="btn btn--primary" id="floatingCartOpenBtn">
+        לסל והזמנה בוואטסאפ
+      </button>
+    </div>
+  </div>
+
+  <!-- Focused Theme Tag Preview & Quick Order Modal -->
+  <div class="modal-backdrop" id="tagModalBackdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTagTitle">
+      <button type="button" class="modal__close" id="modalCloseBtn" aria-label="סגירה">×</button>
+
+      <div class="modal__stage">
+        <div class="modal__badges">
+          <span class="tag-pill-badge" id="modalCategoryBadge"></span>
+          <span class="tag-price-badge" id="modalPriceBadge"></span>
+        </div>
+        <div class="tag-canvas-wrap tag-canvas-wrap--modal" id="modalTagWrap">
+          <img id="modalTagImg" class="tag-img tag-img--modal" src="" alt="" />
+          <div id="modalTextOverlay" class="tag-text-overlay">
+            <span id="modalTextSpan" class="tag-text-gan"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal__body">
+        <h3 class="modal__title" id="modalTagTitle"></h3>
+
+        <div class="modal__input-group">
+          <label for="modalNameInput" class="modal__label">שם להדפסה על התג הזה:</label>
+          <input
+            type="text"
+            id="modalNameInput"
+            class="name-input"
+            placeholder="הקלידו את שם הילד/ה..."
+            maxlength="14"
+            autocomplete="off"
+            dir="auto"
+          />
+          <div class="modal__error" id="modalError" role="alert"></div>
+        </div>
+
+        <div class="modal__actions">
+          <button type="button" class="btn btn--primary btn--lg" id="modalAddToCartBtn">
+            + הוספה לסל (להנחת אחים)
+          </button>
+          <button type="button" class="btn btn--whatsapp btn--lg" id="modalDirectWaBtn">
+            <svg class="wa-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12.03 2C6.5 2 2 6.48 2 12c0 1.96.56 3.79 1.54 5.33L2 22l4.82-1.48A9.96 9.96 0 0 0 12.03 22C17.55 22 22 17.52 22 12S17.55 2 12.03 2zm5.81 14.12c-.25.7-1.44 1.34-2 1.42-.51.08-1.17.11-1.89-.12-.44-.14-1-.33-1.72-.64-3.02-1.3-4.99-4.35-5.14-4.55-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.61-.38.81-.38.2 0 .4 0 .58.01.19.01.44-.07.68.52.25.6.85 2.08.93 2.23.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.54-.15.15-.31.32-.13.62.18.3.79 1.3 1.7 2.11 1.17 1.04 2.15 1.36 2.45 1.51.3.15.48.13.66-.08.18-.2.76-.88.96-1.18.2-.3.4-.25.68-.15.28.1 1.77.83 2.07.98.3.15.5.23.58.35.08.13.08.73-.17 1.43z"/>
+            </svg>
+            הזמנה מיידית בוואטסאפ
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-Over Multi-Tag Cart Drawer -->
+  <div class="drawer-backdrop" id="cartBackdrop" hidden>
+    <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="cartDrawerTitle">
+      <div class="drawer__header">
+        <h2 class="drawer__title" id="cartDrawerTitle">סל ההזמנה שלי</h2>
+        <button type="button" class="drawer__close" id="cartCloseBtn" aria-label="סגירת הסל">×</button>
+      </div>
+
+      <div class="drawer__nudge" id="cartNudgeBanner"></div>
+
+      <div class="drawer__items" id="cartItemsList">
+        <!-- Populated by app.js -->
+      </div>
+
+      <div class="drawer__footer" id="cartFooter">
+        <div class="cart-totals" id="cartTotals"></div>
+        <button type="button" class="btn btn--whatsapp btn--lg btn--full" id="cartCheckoutWaBtn">
+          <svg class="wa-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12.03 2C6.5 2 2 6.48 2 12c0 1.96.56 3.79 1.54 5.33L2 22l4.82-1.48A9.96 9.96 0 0 0 12.03 22C17.55 22 22 17.52 22 12S17.55 2 12.03 2zm5.81 14.12c-.25.7-1.44 1.34-2 1.42-.51.08-1.17.11-1.89-.12-.44-.14-1-.33-1.72-.64-3.02-1.3-4.99-4.35-5.14-4.55-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.61-.38.81-.38.2 0 .4 0 .58.01.19.01.44-.07.68.52.25.6.85 2.08.93 2.23.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.54-.15.15-.31.32-.13.62.18.3.79 1.3 1.7 2.11 1.17 1.04 2.15 1.36 2.45 1.51.3.15.48.13.66-.08.18-.2.76-.88.96-1.18.2-.3.4-.25.68-.15.28.1 1.77.83 2.07.98.3.15.5.23.58.35.08.13.08.73-.17 1.43z"/>
+          </svg>
+          הזמנה בוואטסאפ
+        </button>
+        <button type="button" class="btn btn--ghost btn--sm btn--full" id="cartClearBtn">
+          ריקון הסל
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Visual Calibration Toolbar (only active with ?calibrate=true) -->
+  <div class="calibrate-bar" id="calibrateBar" hidden>
+    <div class="container calibrate-bar__inner">
+      <div class="calibrate-bar__info">
+        <strong>מצב כיול (?calibrate=true)</strong>
+        <span id="calibrateSelectedReadout">גררו את המסגרת הוורודה על כל תג להזזה, או את הפינה התחתונה לשינוי גודל.</span>
+      </div>
+      <div class="calibrate-bar__controls">
+        <label class="calibrate-color-wrap" title="צבע טקסט לדגם הנבחר">
+          צבע:
+          <input type="color" id="calibrateColorPicker" value="#ffffff" />
+        </label>
+        <button type="button" class="btn btn--secondary btn--sm" id="calibrateCopyBtn">העתקת tags.json</button>
+        <button type="button" class="btn btn--primary btn--sm" id="calibrateDownloadBtn">הורדת tags.json</button>
+        <button type="button" class="btn btn--ghost btn--sm" id="calibrateExitBtn">יציאה</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
