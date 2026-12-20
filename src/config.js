@@ -14,7 +14,7 @@ export const CONFIG = {
   // paste the Web App URL (https://script.google.com/macros/s/.../exec) into APPS_SCRIPT_URL below.
   GOOGLE_SHEET: {
     SHEET_ID: '1fVSF2Q1XhOXHgxdIdVqhV5FTRa5BwmaHkS9R0TBFysI',
-    APPS_SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbwjdnCOFSDqJTBZ10PJ5YB0Ej5Sra2Duk6ZCCToINYx6l86KBv2ZiHZ5qJjIT28vAm76A/exec',
+    APPS_SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbwsBzn-zYBkiIRHNldIjslzPLuONViYfWcTGd2Uy3aT7hRjjCNse-ES0DCSlKs23PkC8g/exec',
     TIMEOUT_MS: 6500,
   },
 
