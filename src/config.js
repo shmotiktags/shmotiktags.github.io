@@ -8,6 +8,15 @@
 export const CONFIG = {
   // WhatsApp business number in international format (no '+' or dashes)
   WHATSAPP_PHONE: '972528959789',
+  WHATSAPP_PHONE_DISPLAY: '052-895-9789',
+
+  // Optional shipping config — set FLAT_RATE (e.g. 25) and FREE_OVER (e.g. 150) once finalized
+  // Leave FLAT_RATE as null to display "משלוח או איסוף עצמי יתואמו בוואטסאפ" cleanly.
+  SHIPPING: {
+    FLAT_RATE: null,
+    FREE_OVER: null,
+    PICKUP_NOTE: 'איסוף עצמי ללא עלות בתיאום מראש בוואטסאפ',
+  },
 
   // Google Sheets / Apps Script real-time inventory sync (Option A — Sheet stays 100% private)
   // After deploying apps-script/public-inventory-api/Code.gs as a Web App (Execute as: Me, Access: Anyone),

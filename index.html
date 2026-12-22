@@ -236,7 +236,10 @@
               <!-- Populated by app.js -->
             </div>
           </div>
-          <div class="name-input-feedback" id="nameFeedback" role="status" aria-live="polite"></div>
+          <div class="name-input-feedback-row">
+            <div class="name-input-feedback" id="nameFeedback" role="status" aria-live="polite"></div>
+            <span class="char-counter" id="nameCharCount" hidden></span>
+          </div>
         </div>
       </div>
     </section>
@@ -257,7 +260,13 @@
             </div>
             <div class="catalog-meta">
               <span class="catalog-count" id="catalogCount">טוען דגמים...</span>
-              <span class="inventory-status" id="inventoryStatus" hidden></span>
+              <div class="catalog-meta__right">
+                <label class="in-stock-toggle" id="inStockToggleWrap" hidden>
+                  <input type="checkbox" id="inStockOnlyToggle" />
+                  <span>במלאי בלבד</span>
+                </label>
+                <span class="inventory-status" id="inventoryStatus" hidden></span>
+              </div>
             </div>
           </div>
 
@@ -345,9 +354,12 @@
 
               <!-- Name Field -->
               <div class="form-group">
-                <label for="luggageNameInput" class="form-label">
-                  שם מלא להדפסה <span class="form-required">*</span>
-                </label>
+                <div class="form-label-row">
+                  <label for="luggageNameInput" class="form-label">
+                    שם מלא להדפסה <span class="form-required">*</span>
+                  </label>
+                  <span class="char-counter" id="luggageNameCharCount" hidden></span>
+                </div>
                 <input
                   type="text"
                   id="luggageNameInput"
@@ -469,7 +481,7 @@
               </div>
 
               <p class="luggage-studio__hint">
-                תצוגה מקדימה מדויקת לפי מידות ההדפסה בפועל (כולל הצמדת אותיות לחיזוק החיבורים וטבעת מחזיק מפתחות)
+                📐 זו בדיוק התגית שתקבלו — מדויקת עד המילימטר (כולל הצמדת אותיות לחיזוק החיבורים ולולאה למחזיק מפתחות). ייתכנו הבדלים קלים בגוון הפילמנט.
               </p>
             </div>
 
@@ -484,9 +496,12 @@
 
               <!-- Name Input -->
               <div class="form-group">
-                <label for="offsetNameInput" class="form-label">
-                  שם להדפסה על התג <span class="form-required">*</span>
-                </label>
+                <div class="form-label-row">
+                  <label for="offsetNameInput" class="form-label">
+                    שם להדפסה על התג <span class="form-required">*</span>
+                  </label>
+                  <span class="char-counter" id="offsetNameCharCount" hidden></span>
+                </div>
                 <input
                   type="text"
                   id="offsetNameInput"
@@ -569,7 +584,7 @@
                 src="./public/assets/special/epipen-sesame.webp"
                 alt="דוגמה לתגית אלרגיה לשומשום עם סימון מזרק אפיפן בתיק מתוצרת שמותיק"
                 class="special-card__img"
-                loading="lazy"
+                decoding="async"
               />
             </div>
 
@@ -610,10 +625,10 @@
         <div class="brothers-card">
           <div class="brothers-card__header">
             <span class="section-eyebrow">הכי משתלם למשפחות</span>
-            <h2 class="section-title">הנחת אחים ומשפחות — חוסכים על התגים ועל המשלוח</h2>
+            <h2 class="section-title">הנחת אחים ומשפחות — משתלם יותר בהזמנה אחת</h2>
             <p class="section-lead">
               בין אם מזמינים תגי תיק לאחים ולחברים או תגי מזוודה לכל המשפחה לפני הטיסה —
-              מ-3 תגים ומעלה בסל אחד מקבלים מחיר מיוחד וחוסכים עלות משלוח!
+              מ-3 תגים ומעלה בסל אחד מקבלים מחיר מיוחד אוטומטית על התגים המעוצבים, הפרימיום והמזוודה!
             </p>
           </div>
 
@@ -621,7 +636,7 @@
             <div class="price-compare__head" aria-hidden="true">
               <span>סוג התג</span>
               <span>1–2 תגים</span>
-              <span class="price-compare__head-deal">3+ תגים (אחים ומשפחה)</span>
+              <span class="price-compare__head-deal">3+ תגים (אחים ומשפחות)</span>
             </div>
 
             <div class="price-compare__row">
@@ -629,7 +644,7 @@
                 <span class="price-compare__icon" aria-hidden="true">🎨</span>
                 <div>
                   <strong>תג מעוצב רגיל</strong>
-                  <span class="price-compare__note">35 דגמים לתיק ולקלמר</span>
+                  <span class="price-compare__note" id="tierStdCatalogNote">38 דגמים לתיק ולקלמר</span>
                 </div>
               </div>
               <div class="price-compare__regular" id="tierStdPrice">₪25</div>
@@ -691,6 +706,72 @@
         </div>
       </div>
     </section>
+
+    <!-- Compact Shipping, Payment, Returns & FAQ Section -->
+    <section class="faq-section" id="info-faq" aria-label="משלוח, תשלום ושאלות נפוצות">
+      <div class="container">
+        <div class="faq-card">
+          <div class="faq-card__header">
+            <span class="section-eyebrow">מידע שימושי</span>
+            <h2 class="section-title">משלוח, תשלום ושאלות נפוצות</h2>
+          </div>
+
+          <div class="info-pills-grid">
+            <div class="info-pill-box">
+              <span class="info-pill-box__icon" aria-hidden="true">🖨️</span>
+              <div>
+                <strong>ייצור אישי במיוחד עבורכם</strong>
+                <p>כל תג מודפס לפי הזמנה. זמני ייצור ואיסוף מתואמים אישית בוואטסאפ מיד עם אישור ההזמנה.</p>
+              </div>
+            </div>
+            <div class="info-pill-box">
+              <span class="info-pill-box__icon" aria-hidden="true">📦</span>
+              <div>
+                <strong>משלוח או איסוף עצמי</strong>
+                <p id="shippingPolicySummary">אפשרות למשלוח לכל הארץ או איסוף עצמי ללא עלות בתיאום מראש בוואטסאפ.</p>
+              </div>
+            </div>
+            <div class="info-pill-box">
+              <span class="info-pill-box__icon" aria-hidden="true">💳</span>
+              <div>
+                <strong>תשלום נוח לאחר אישור</strong>
+                <p>תשלום בביט / פייבוקס / העברה בנקאית רק לאחר שאישרנו יחד את כל פרטי ההזמנה בוואטסאפ.</p>
+              </div>
+            </div>
+            <div class="info-pill-box">
+              <span class="info-pill-box__icon" aria-hidden="true">🛡️</span>
+              <div>
+                <strong>ביטולים ואחריות</strong>
+                <p>מכיוון שכל תג מודפס עם שם אישי, לא ניתן להחזיר תג תקין. טעות שלנו בשם/בצבע או פגם? נדפיס ונשלח חדש על חשבוננו!</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary>איך מזמינים באתר?</summary>
+              <p>בוחרים דגם (או צבעים לתג מזוודה/אופסט), מקלידים שם ורואים תצוגה חיה, מוסיפים לסל ושולחים הזמנה בקליק בוואטסאפ. אנחנו מאשרים, אתם משלמים, ואנחנו מדפיסים ושולחים.</p>
+            </details>
+            <details class="faq-item">
+              <summary>איך עובדת הנחת אחים ומשפחות?</summary>
+              <p>מ-3 תגים ומעלה באותו סל ההנחה מופעלת אוטומטית על התגים המעוצבים (₪23 במקום ₪25), תגי הפרימיום (₪35 במקום ₪40) ותגי המזוודה (₪5 הנחה לתג). תג אופסט הוא במחיר קבוע של ₪10 ונספר גם הוא לטובת המינימום של 3 תגים!</p>
+            </details>
+            <details class="faq-item">
+              <summary>אפשר להדפיס שם באנגלית או שם ארוך?</summary>
+              <p>כן! ניתן להדפיס בעברית, באנגלית או בשילוב (בתגי אופסט מומלץ בעברית ללא ניקוד). כדי שהשם יישאר קריא וברור, קיימת מגבלת תווים המוצגת בזמן ההקלדה.</p>
+            </details>
+            <details class="faq-item">
+              <summary>מה קורה אם טעיתי באיות השם אחרי ששלחתי הזמנה?</summary>
+              <p>אם עוד לא התחלנו להדפיס — מתקנים בלי שום בעיה! פשוט כתבו לנו מיד בוואטסאפ.</p>
+            </details>
+            <details class="faq-item">
+              <summary>התגים מתאימים גם לילדים עם אלרגיות (אפיפן)?</summary>
+              <p>בהחלט! בלשונית "מיוחדים" ניתן להזמין תגיות אלרגיה מותאמות אישית (שומשום, בוטנים, חלב, גלוטן ועוד) כולל סימון בולט למזרק אפיפן ואפשרות להוספת מספר טלפון לחירום.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- Footer -->
@@ -698,6 +779,10 @@
     <div class="container site-footer__inner">
       <div class="site-footer__brand">
         <strong>שמותיק</strong> — תגי שם ומזוודה בתלת-ממד שמחים, עמידים ואישיים.
+        <div class="site-footer__contact">
+          <span>הזמנות ושירות לקוחות בוואטסאפ:</span>
+          <a href="#" id="footerWaLink" class="site-footer__phone" dir="ltr" target="_blank" rel="noopener noreferrer">052-895-9789</a>
+        </div>
       </div>
       <div class="site-footer__links">
         <a href="#catalog" data-jump-tab="theme">תגים מעוצבים</a>
@@ -705,6 +790,7 @@
         <a href="#catalog" data-jump-tab="offset">תגי אופסט</a>
         <a href="#catalog" data-jump-tab="specials">מיוחדים</a>
         <a href="#brothers">הנחת אחים ומשפחות</a>
+        <a href="#info-faq">משלוח ושאלות נפוצות</a>
       </div>
     </div>
   </footer>
@@ -744,7 +830,10 @@
         <h3 class="modal__title" id="modalTagTitle"></h3>
 
         <div class="modal__input-group">
-          <label for="modalNameInput" class="modal__label">שם להדפסה על התג הזה:</label>
+          <div class="form-label-row">
+            <label for="modalNameInput" class="modal__label">שם להדפסה על התג הזה:</label>
+            <span class="char-counter" id="modalNameCharCount" hidden></span>
+          </div>
           <input
             type="text"
             id="modalNameInput"

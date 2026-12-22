@@ -10,7 +10,7 @@ import {
   isTagInStock,
 } from './services/inventory.js';
 import { loadKeychainFont, render2dKeychainPreview } from './utils/keychainPreview2d.js';
-import { calculateCartPricing, getTagUnitPrice } from './utils/pricing.js';
+import { calculateCartPricing, getEffectiveUnitPrice, getTagUnitPrice } from './utils/pricing.js';
 import {
   buildCartOrderMessage,
   buildCustomInquiryMessage,
@@ -19,6 +19,7 @@ import {
 } from './utils/whatsapp.js';
 
 const CART_STORAGE_KEY = 'shmotik_cart_v1';
+const NAME_STORAGE_KEY = 'shmotik_child_name_v1';
 const NIQQUD_REGEX = /[\u0591-\u05C7]/g;
 
 const CATEGORY_ORDER = [
@@ -53,6 +54,7 @@ const state = {
   inventory: createEmptyInventory('loading'),
   inventoryStatus: 'loading',
   activeCategory: 'all',
+  inStockOnly: false,
   childName: '',
   luggage: {
     tagId: CONFIG.LUGGAGE_TAGS[0]?.id || 'luggage-aeroplane',
@@ -84,6 +86,7 @@ const els = {
   clearNameBtn: document.getElementById('clearNameBtn'),
   sampleChips: document.getElementById('sampleChips'),
   nameFeedback: document.getElementById('nameFeedback'),
+  nameCharCount: document.getElementById('nameCharCount'),
 
   panelTheme: document.getElementById('panel-theme'),
   panelLuggage: document.getElementById('panel-luggage'),
@@ -92,6 +95,8 @@ const els = {
 
   categoryPills: document.getElementById('categoryPills'),
   catalogCount: document.getElementById('catalogCount'),
+  inStockToggleWrap: document.getElementById('inStockToggleWrap'),
+  inStockOnlyToggle: document.getElementById('inStockOnlyToggle'),
   inventoryStatus: document.getElementById('inventoryStatus'),
   catalogGrid: document.getElementById('catalogGrid'),
 
@@ -112,6 +117,7 @@ const els = {
   luggageColorSwatches: document.getElementById('luggageColorSwatches'),
   luggageSelectedColorLabel: document.getElementById('luggageSelectedColorLabel'),
   luggageNameInput: document.getElementById('luggageNameInput'),
+  luggageNameCharCount: document.getElementById('luggageNameCharCount'),
   luggageAddressInput: document.getElementById('luggageAddressInput'),
   luggagePhoneInput: document.getElementById('luggagePhoneInput'),
   luggageFormError: document.getElementById('luggageFormError'),
@@ -130,6 +136,7 @@ const els = {
   offsetTextLegendName: document.getElementById('offsetTextLegendName'),
   offsetSwapColorsBtn: document.getElementById('offsetSwapColorsBtn'),
   offsetNameInput: document.getElementById('offsetNameInput'),
+  offsetNameCharCount: document.getElementById('offsetNameCharCount'),
   offsetNiqqudHint: document.getElementById('offsetNiqqudHint'),
   offsetBaseColorLabel: document.getElementById('offsetBaseColorLabel'),
   offsetBaseColorSwatches: document.getElementById('offsetBaseColorSwatches'),
@@ -140,10 +147,13 @@ const els = {
   offsetAddToCartBtn: document.getElementById('offsetAddToCartBtn'),
   offsetDirectWaBtn: document.getElementById('offsetDirectWaBtn'),
 
-  // Specials ref
+  // Specials & Footer refs
   specialOrderWaBtn: document.getElementById('specialOrderWaBtn'),
+  shippingPolicySummary: document.getElementById('shippingPolicySummary'),
+  footerWaLink: document.getElementById('footerWaLink'),
 
   // Pricing comparison refs
+  tierStdCatalogNote: document.getElementById('tierStdCatalogNote'),
   tierStdPrice: document.getElementById('tierStdPrice'),
   tierStdDealPrice: document.getElementById('tierStdDealPrice'),
   tierStdDealNote: document.getElementById('tierStdDealNote'),
@@ -173,6 +183,7 @@ const els = {
   modalTextSpan: document.getElementById('modalTextSpan'),
   modalTagTitle: document.getElementById('modalTagTitle'),
   modalNameInput: document.getElementById('modalNameInput'),
+  modalNameCharCount: document.getElementById('modalNameCharCount'),
   modalError: document.getElementById('modalError'),
   modalAddToCartBtn: document.getElementById('modalAddToCartBtn'),
   modalDirectWaBtn: document.getElementById('modalDirectWaBtn'),
@@ -309,7 +320,23 @@ function syncConfiguredPricingCopy() {
 
   if (els.promoBarText) {
     els.promoBarText.textContent =
-      `מ-${p.MIXED_BROTHERS_MIN_QTY} תגים ומעלה מכל סוג בסל אחד — הנחה אוטומטית על כל תג וחוסכים במשלוח!`;
+      `מ-${p.MIXED_BROTHERS_MIN_QTY} תגים ומעלה בסל אחד — הנחת אחים ומשפחות אוטומטית על תגים מעוצבים, פרימיום ומזוודה (אופסט ב-${sym}${p.OFFSET_UNIT_PRICE} קבוע ונספר ל-${p.MIXED_BROTHERS_MIN_QTY}+)!`;
+  }
+
+  if (els.shippingPolicySummary && CONFIG.SHIPPING) {
+    const flat = CONFIG.SHIPPING.FLAT_RATE;
+    const freeOver = CONFIG.SHIPPING.FREE_OVER;
+    if (typeof flat === 'number' && flat >= 0) {
+      els.shippingPolicySummary.textContent =
+        typeof freeOver === 'number' && freeOver > 0
+          ? `משלוח לכל הארץ ב-${sym}${flat} (חינם בהזמנה מעל ${sym}${freeOver}), או ${CONFIG.SHIPPING.PICKUP_NOTE}.`
+          : `משלוח לכל הארץ ב-${sym}${flat}, או ${CONFIG.SHIPPING.PICKUP_NOTE}.`;
+    }
+  }
+
+  if (els.footerWaLink) {
+    els.footerWaLink.textContent = CONFIG.WHATSAPP_PHONE_DISPLAY || '052-895-9789';
+    els.footerWaLink.href = buildWhatsAppUrl('היי שמותיק! אשמח לשאול שאלה לגבי תגי השם 🙂');
   }
 
   if (els.luggageBannerText) {
@@ -466,6 +493,8 @@ function setActiveTab(tabId, { scrollToCatalog = false, updateHash = true } = {}
     }
   }
 
+  syncAllNameCharCounters();
+
   requestAnimationFrame(() => {
     fitAllVisibleTagOverlays();
     if (scrollToCatalog) {
@@ -514,8 +543,65 @@ function syncSampleChipActiveState() {
   });
 }
 
+function saveChildNameToStorage(value) {
+  try {
+    if (value) {
+      localStorage.setItem(NAME_STORAGE_KEY, value);
+    } else {
+      localStorage.removeItem(NAME_STORAGE_KEY);
+    }
+  } catch {
+    // Ignore storage errors
+  }
+}
+
+function loadChildNameFromStorage() {
+  try {
+    return localStorage.getItem(NAME_STORAGE_KEY) || '';
+  } catch {
+    return '';
+  }
+}
+
+function updateCharCounter(el, rawVal, maxLen, { stripMarks = false } = {}) {
+  if (!el) return;
+  const val = stripMarks ? stripNiqqud(rawVal) : String(rawVal || '');
+  const len = val.length;
+  const warnThreshold = Math.ceil(maxLen * 0.6);
+
+  if (len < warnThreshold) {
+    el.hidden = true;
+    el.textContent = '';
+    el.classList.remove('is-warn', 'is-max');
+    return;
+  }
+
+  el.hidden = false;
+  const atMax = len >= maxLen;
+  el.classList.toggle('is-max', atMax);
+  el.classList.toggle('is-warn', !atMax);
+  el.textContent = atMax
+    ? `${len}/${maxLen} תווים (מקסימום — שם ארוך יותר ייחתך)`
+    : `${len}/${maxLen} תווים`;
+}
+
+function syncAllNameCharCounters() {
+  const dockMax = state.activeTab === 'offset' ? 14 : 22;
+  if (els.childNameInput) {
+    els.childNameInput.maxLength = dockMax;
+  }
+  updateCharCounter(els.nameCharCount, state.childName, dockMax, {
+    stripMarks: state.activeTab === 'offset',
+  });
+  updateCharCounter(els.luggageNameCharCount, els.luggageNameInput?.value ?? state.childName, 22);
+  updateCharCounter(els.offsetNameCharCount, els.offsetNameInput?.value ?? state.childName, 14, {
+    stripMarks: true,
+  });
+}
+
 function setChildName(value, { syncLuggageInput = true, syncOffsetInput = true } = {}) {
   state.childName = value;
+  saveChildNameToStorage(value);
   if (els.childNameInput.value !== value) {
     els.childNameInput.value = value;
   }
@@ -527,6 +613,7 @@ function setChildName(value, { syncLuggageInput = true, syncOffsetInput = true }
   }
   els.clearNameBtn.hidden = value.length === 0;
   els.nameFeedback.textContent = '';
+  syncAllNameCharCounters();
   syncSampleChipActiveState();
   updateAllCardPreviewTexts();
   updateLuggagePreview();
@@ -696,6 +783,11 @@ function validateOffsetOrderForm() {
   if (!cleanName) {
     els.offsetFormError.textContent = 'אנא הקלידו שם להדפסה על תג האופסט';
     els.offsetNameInput.focus();
+    return null;
+  }
+  if (baseColor.id === textColor.id) {
+    els.offsetFormError.textContent =
+      'לא ניתן לבחור את אותו הצבע גם לבסיס וגם לאותיות — בחרו שני צבעים שונים כדי שהשם ייראה בבירור!';
     return null;
   }
   const offCheck = canFulfillOffsetSelection(
@@ -923,17 +1015,47 @@ function renderCatalog() {
   const placeholder = isPlaceholderText();
   const sym = CONFIG.PRICING.CURRENCY_SYMBOL;
 
-  const inStockCount = filtered.filter((t) => isThemeTagCurrentlyAvailable(t)).length;
+  const availabilityById = new Map();
+  let inStockCount = 0;
+  for (const tag of filtered) {
+    const avail = isThemeTagCurrentlyAvailable(tag);
+    availabilityById.set(tag.id, avail);
+    if (avail) inStockCount += 1;
+  }
+
+  // Show "במלאי בלבד" toggle only when live inventory actually has out-of-stock tags
+  const hasAnyOutOfStock = state.tags.some((t) => !isThemeTagCurrentlyAvailable(t));
+  if (els.inStockToggleWrap) {
+    els.inStockToggleWrap.hidden = !hasAnyOutOfStock;
+    if (!hasAnyOutOfStock && state.inStockOnly) {
+      state.inStockOnly = false;
+      if (els.inStockOnlyToggle) els.inStockOnlyToggle.checked = false;
+    }
+  }
+
+  // Always sort in-stock models ahead of out-of-stock models (stable order within each group)
+  const visibleTags = (
+    state.inStockOnly ? filtered.filter((t) => availabilityById.get(t.id)) : [...filtered]
+  ).sort((a, b) => Number(availabilityById.get(b.id)) - Number(availabilityById.get(a.id)));
+
   els.catalogCount.textContent =
     inStockCount === filtered.length
       ? `מציג ${filtered.length} דגמים זמינים להזמנה`
-      : `מציג ${filtered.length} דגמים (${inStockCount} במלאי)`;
+      : state.inStockOnly
+        ? `מציג ${visibleTags.length} דגמים במלאי (מתוך ${filtered.length})`
+        : `מציג ${filtered.length} דגמים (${inStockCount} במלאי)`;
 
   els.catalogGrid.innerHTML = '';
   const fragment = document.createDocumentFragment();
 
-  for (const tag of filtered) {
-    const inStock = isThemeTagCurrentlyAvailable(tag);
+  if (visibleTags.length === 0) {
+    els.catalogGrid.innerHTML =
+      '<p class="catalog-empty-msg">אין כרגע דגמים במלאי בקטגוריה זו — בטלו את הסינון או בחרו קטגוריה אחרת.</p>';
+    return;
+  }
+
+  for (const tag of visibleTags) {
+    const inStock = Boolean(availabilityById.get(tag.id));
     const card = document.createElement('article');
     card.className = `tag-card${inStock ? '' : ' is-out-of-stock'}`;
     card.dataset.tagId = tag.id;
@@ -1065,6 +1187,7 @@ function openTagModal(tagId) {
 
   els.modalNameInput.value = state.childName;
   els.modalError.textContent = '';
+  updateCharCounter(els.modalNameCharCount, els.modalNameInput.value, 14);
 
   const updateModalPreview = () => {
     const val = els.modalNameInput.value;
@@ -1438,9 +1561,19 @@ function renderCartUI() {
 
     qtyCtrl.append(minusBtn, qtyVal, plusBtn);
 
+    const regularUnit = getTagUnitPrice(item.tag);
+    const effectiveUnit = getEffectiveUnitPrice(item.tag, pricing.isDealUnlocked);
+    const regularLine = regularUnit * item.qty;
+    const effectiveLine = effectiveUnit * item.qty;
+    const hasLineDiscount = effectiveLine < regularLine;
+
     const priceEl = document.createElement('span');
     priceEl.className = 'cart-item__price';
-    priceEl.textContent = `${sym}${getTagUnitPrice(item.tag) * item.qty}`;
+    if (hasLineDiscount) {
+      priceEl.innerHTML = `<s class="cart-item__price-old">${sym}${regularLine}</s> <strong class="cart-item__price-deal">${sym}${effectiveLine}</strong>`;
+    } else {
+      priceEl.textContent = `${sym}${regularLine}`;
+    }
 
     const removeBtn = document.createElement('button');
     removeBtn.type = 'button';
@@ -1455,6 +1588,23 @@ function renderCartUI() {
     els.cartItemsList.appendChild(row);
   });
 
+  const shippingRowHtml =
+    pricing.shippingCost !== null
+      ? `<div class="cart-totals__row">
+          <span>משלוח משוער${pricing.isFreeShipping ? ' (משלוח חינם! 🎉)' : ''}</span>
+          <span>${pricing.isFreeShipping ? 'חינם' : `${sym}${pricing.shippingCost}`}</span>
+        </div>
+        <div class="cart-totals__row cart-totals__row--total">
+          <span>סה"כ משוער כולל משלוח</span>
+          <span>${sym}${pricing.grandTotal}</span>
+        </div>
+        <div class="cart-totals__shipping-note">${escapeHtml(CONFIG.SHIPPING?.PICKUP_NOTE || '')}</div>`
+      : `<div class="cart-totals__row cart-totals__row--total">
+          <span>סה"כ לתשלום (תגים)</span>
+          <span>${sym}${pricing.total}</span>
+        </div>
+        <div class="cart-totals__shipping-note">משלוח לכל הארץ או איסוף עצמי ללא עלות יתואמו בוואטסאפ.</div>`;
+
   els.cartTotals.innerHTML = `
     <div class="cart-totals__row">
       <span>סכום ביניים (${pricing.totalQty} תגים)</span>
@@ -1468,10 +1618,7 @@ function renderCartUI() {
           </div>`
         : ''
     }
-    <div class="cart-totals__row cart-totals__row--total">
-      <span>סה"כ לתשלום (לפני משלוח)</span>
-      <span>${sym}${pricing.total}</span>
-    </div>
+    ${shippingRowHtml}
   `;
 }
 
@@ -1769,6 +1916,14 @@ function bindEvents() {
   els.headerCartBtn.addEventListener('click', openCartDrawer);
   els.floatingCartOpenBtn.addEventListener('click', openCartDrawer);
 
+  // In-stock-only catalog filter toggle
+  if (els.inStockOnlyToggle) {
+    els.inStockOnlyToggle.addEventListener('change', (e) => {
+      state.inStockOnly = Boolean(e.target.checked);
+      renderCatalog();
+    });
+  }
+
   // Theme tag modal events
   els.modalCloseBtn.addEventListener('click', closeTagModal);
   els.tagModalBackdrop.addEventListener('click', (e) => {
@@ -1777,6 +1932,7 @@ function bindEvents() {
 
   els.modalNameInput.addEventListener('input', (e) => {
     els.modalError.textContent = '';
+    updateCharCounter(els.modalNameCharCount, e.target.value, 14);
     const tag = getTagById(state.modalTagId);
     if (!tag) return;
     const val = e.target.value;
@@ -1891,6 +2047,10 @@ async function init() {
 
   if (tagsResult) {
     state.tags = tagsResult;
+    const stdCount = state.tags.filter((t) => !t.premium).length;
+    if (els.tierStdCatalogNote) {
+      els.tierStdCatalogNote.textContent = `${stdCount} דגמים לתיק ולקלמר`;
+    }
     renderCategoryPills();
     renderCatalog();
   } else {
@@ -1898,10 +2058,15 @@ async function init() {
       '<p style="text-align:center;color:#e11d48;font-weight:700;">לא הצלחנו לטעון את רשימת הדגמים. אנא רעננו את העמוד.</p>';
   }
 
+  const savedName = loadChildNameFromStorage();
+  if (savedName) {
+    setChildName(savedName);
+  }
   renderLuggageStudio();
   renderOffsetStudio();
   renderCartUI();
   setActiveTab(resolveInitialTabFromHash(), { updateHash: false });
+  syncAllNameCharCounters();
 
   // Re-fit all tag text & offset canvas once bundled fonts finish loading
   if (document.fonts && document.fonts.ready) {

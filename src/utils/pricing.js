@@ -1,7 +1,7 @@
 import { CONFIG } from '../config.js';
 
 /**
- * Resolves the effective unit price of any catalog item (theme standard, theme premium, offset, or luggage).
+ * Resolves the regular (non-discounted) unit price of any catalog item.
  */
 export function getTagUnitPrice(tag) {
   if (!tag) return CONFIG.PRICING.STANDARD_UNIT_PRICE;
@@ -15,16 +15,39 @@ export function getTagUnitPrice(tag) {
 }
 
 /**
+ * Resolves the effective unit price of a tag after applying the 3+ Brothers & Family Discount.
+ */
+export function getEffectiveUnitPrice(tag, isDealUnlocked) {
+  const regular = getTagUnitPrice(tag);
+  if (!isDealUnlocked || !tag) return regular;
+
+  const {
+    STANDARD_BUNDLE_UNIT_PRICE,
+    OFFSET_BUNDLE_UNIT_PRICE,
+    PREMIUM_BROTHERS_DISCOUNT_PER_ITEM,
+    LUGGAGE_FAMILY_DISCOUNT_PER_ITEM,
+  } = CONFIG.PRICING;
+
+  if (tag.productType === 'luggage') {
+    return Math.max(0, regular - LUGGAGE_FAMILY_DISCOUNT_PER_ITEM);
+  }
+  if (tag.productType === 'offset') {
+    return Math.min(regular, OFFSET_BUNDLE_UNIT_PRICE);
+  }
+  if (tag.premium) {
+    return Math.max(0, regular - PREMIUM_BROTHERS_DISCOUNT_PER_ITEM);
+  }
+  return Math.min(regular, STANDARD_BUNDLE_UNIT_PRICE);
+}
+
+/**
  * Calculates cart subtotal, Brothers & Family Discount ("הנחת אחים ומשפחות") savings,
- * final total, and helpful upsell hint for the customer.
- *
- * @param {Array<{ tag: { price?: number, premium?: boolean, productType?: string }, childName: string, qty: number }>} items
+ * optional configured shipping estimate, final total, and helpful upsell hint.
  */
 export function calculateCartPricing(items) {
   const {
     CURRENCY_SYMBOL,
     STANDARD_UNIT_PRICE,
-    STANDARD_BUNDLE_MIN_QTY,
     STANDARD_BUNDLE_UNIT_PRICE,
     OFFSET_UNIT_PRICE,
     OFFSET_BUNDLE_UNIT_PRICE,
@@ -57,49 +80,61 @@ export function calculateCartPricing(items) {
     }
   }
 
+  const isDealUnlocked = totalQty >= MIXED_BROTHERS_MIN_QTY;
   let discount = 0;
   const appliedDeals = [];
 
   // Brothers & Family Discount activates once there are 3+ tags of any mix in the order
-  if (totalQty >= MIXED_BROTHERS_MIN_QTY) {
+  if (isDealUnlocked) {
     if (standardQty > 0) {
-      const stdSaving = standardQty * Math.max(0, STANDARD_UNIT_PRICE - STANDARD_BUNDLE_UNIT_PRICE);
-      discount += stdSaving;
+      discount += standardQty * Math.max(0, STANDARD_UNIT_PRICE - STANDARD_BUNDLE_UNIT_PRICE);
     }
     if (offsetQty > 0) {
-      const offsetSaving = offsetQty * Math.max(0, OFFSET_UNIT_PRICE - OFFSET_BUNDLE_UNIT_PRICE);
-      discount += offsetSaving;
+      discount += offsetQty * Math.max(0, OFFSET_UNIT_PRICE - OFFSET_BUNDLE_UNIT_PRICE);
     }
     if (premiumQty > 0 && PREMIUM_BROTHERS_DISCOUNT_PER_ITEM > 0) {
-      const premSaving = premiumQty * PREMIUM_BROTHERS_DISCOUNT_PER_ITEM;
-      discount += premSaving;
+      discount += premiumQty * PREMIUM_BROTHERS_DISCOUNT_PER_ITEM;
     }
     if (luggageQty > 0 && LUGGAGE_FAMILY_DISCOUNT_PER_ITEM > 0) {
-      const luggageSaving = luggageQty * LUGGAGE_FAMILY_DISCOUNT_PER_ITEM;
-      discount += luggageSaving;
+      discount += luggageQty * LUGGAGE_FAMILY_DISCOUNT_PER_ITEM;
     }
     if (discount > 0) {
-      appliedDeals.push(luggageQty > 0 ? 'הנחת אחים ומשפחה הופעלה!' : 'הנחת אחים הופעלה!');
+      appliedDeals.push('הנחת אחים ומשפחות הופעלה!');
     }
   }
 
   const total = Math.max(0, subtotal - discount);
-  const discountLabel = luggageQty > 0 ? 'הנחת אחים ומשפחה' : 'הנחת אחים';
+  const discountLabel = 'הנחת אחים ומשפחות';
 
-  // Upsell nudge to help families save on shipping + unlock the 3+ discount
+  // Optional shipping calculation if FLAT_RATE is configured in CONFIG.SHIPPING
+  const flatShipping = CONFIG.SHIPPING?.FLAT_RATE;
+  const freeOver = CONFIG.SHIPPING?.FREE_OVER;
+  let shippingCost = null;
+  let isFreeShipping = false;
+  if (typeof flatShipping === 'number' && flatShipping >= 0) {
+    if (typeof freeOver === 'number' && freeOver > 0 && total >= freeOver) {
+      shippingCost = 0;
+      isFreeShipping = true;
+    } else {
+      shippingCost = flatShipping;
+    }
+  }
+  const grandTotal = shippingCost !== null ? total + shippingCost : null;
+
+  // Accurate, honest upsell nudge (Offset stays flat ₪10 while counting toward 3+)
   let nudgeMessage = '';
   if (totalQty === 0) {
-    nudgeMessage = `הנחת אחים ומשפחה: מ-${MIXED_BROTHERS_MIN_QTY} תגים ומעלה מכל סוג — הנחה אוטומטית על כל תג וחוסכים במשלוח!`;
-  } else if (totalQty < MIXED_BROTHERS_MIN_QTY) {
+    nudgeMessage = `הנחת אחים ומשפחות: מ-${MIXED_BROTHERS_MIN_QTY} תגים ומעלה בסל אחד — הנחה אוטומטית על תגים מעוצבים, פרימיום ומזוודה (אופסט ב-${CURRENCY_SYMBOL}${OFFSET_UNIT_PRICE} קבוע ונספר ל-${MIXED_BROTHERS_MIN_QTY}+)!`;
+  } else if (!isDealUnlocked) {
     const remaining = MIXED_BROTHERS_MIN_QTY - totalQty;
     nudgeMessage =
       remaining === 1
-        ? 'עוד תג אחד בלבד מכל סוג (כולל תג אופסט ב-₪10) ותיפתח הנחת אחים ומשפחה על כל הסל!'
-        : `הוסיפו עוד ${remaining} תגים מכל סוג לפתיחת הנחת אחים ומשפחה ולחיסכון במשלוח!`;
+        ? `עוד תג אחד בלבד מכל סוג (כולל אופסט ב-${CURRENCY_SYMBOL}${OFFSET_UNIT_PRICE}) ותיפתח הנחת אחים ומשפחות!`
+        : `הוסיפו עוד ${remaining} תגים מכל סוג לפתיחת הנחת אחים ומשפחות בהזמנה אחת!`;
   } else if (discount > 0) {
-    nudgeMessage = `איזה כיף! חסכתם ${CURRENCY_SYMBOL}${discount} ב${discountLabel} על הזמנה אחת 🎉`;
+    nudgeMessage = `איזה כיף! חסכתם ${CURRENCY_SYMBOL}${discount} ב${discountLabel} 🎉`;
   } else {
-    nudgeMessage = `תגי האופסט כבר במחיר הכי נמוך שלנו (${CURRENCY_SYMBOL}${OFFSET_UNIT_PRICE} לתג) — משתלם להזמין יחד ולחסוך במשלוח!`;
+    nudgeMessage = `תגי האופסט כבר במחיר קבוע (${CURRENCY_SYMBOL}${OFFSET_UNIT_PRICE} לתג) — הוסיפו תג מעוצב או מזוודה וקבלו עליו את מחיר ההנחה!`;
   }
 
   return {
@@ -111,9 +146,13 @@ export function calculateCartPricing(items) {
     subtotal,
     discount,
     total,
+    shippingCost,
+    isFreeShipping,
+    grandTotal,
     appliedDeals,
     discountLabel,
     nudgeMessage,
+    isDealUnlocked,
     hasBrothersDiscount: discount > 0,
   };
 }
